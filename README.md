@@ -38,7 +38,7 @@ npm run dev
 - `/dashboard/reports` — 4-tab analytics (overview/items/sources/hourly)  
 - `/dashboard/customers` — CRM with loyalty tiers  
 - `/dashboard/employees` — Staff cards with attendance bars  
-- `/dashboard/settings` — 5-tab settings (restaurant/integrations/notifications/security/printing)  
+- `/dashboard/settings` — 5-tab settings (restaurant/integrations/notifications/security/printing)
 
 ---
 

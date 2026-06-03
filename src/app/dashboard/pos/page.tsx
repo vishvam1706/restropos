@@ -1,4 +1,4 @@
-// "use client";
+"use client";
 import { useState, useEffect } from "react";
 import { Plus, Minus, Trash2, Printer, Search, Tag, CheckCircle, X } from "lucide-react";
 import { useStore } from "@/lib/store";
@@ -45,7 +45,7 @@ export default function POSPage() {
   const updateQty = (id: string, delta: number) => {
     setCart((prev) =>
       prev
-        .map((c) => (c.id === id ? { ...c, qty: Math.max(0, c.qty + delta) } : c)
+        .map((c) => (c.id === id ? { ...c, qty: Math.max(0, c.qty + delta) } : c))
         .filter((c) => c.qty > 0)
     );
   };
@@ -122,9 +122,9 @@ export default function POSPage() {
   const availableTables = tables.filter((t) => t.status === "available");
 
   return (
-    
-        {kotPrinted && (
-          <div className="ticket-container no-print" style={{ position: "absolute", left: "-9999px", top: "-9999px" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 380px", gap: 20, height: "calc(100vh - 140px)" }}>
+      {kotPrinted && (
+        <div className="ticket-container no-print" style={{ position: "absolute", left: "-9999px", top: "-9999px" }}>
             <h2>KOT</h2>
             <p>Table: {selectedTable}</p>
             <p>Customer: {customerName}</p>

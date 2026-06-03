@@ -62,16 +62,17 @@ export default function InventoryPage() {
   const adjustItem = inventory.find((i) => i.id === adjustItemId);
 
   return (
-  <Head>
-    <title>Inventory - Admin Dashboard | RestroPOS</title>
-    <meta name="description" content="Manage inventory items in the RestroPOS admin dashboard." />
-    <meta property="og:title" content="Inventory - RestroPOS" />
-    <meta property="og:description" content="Admin inventory page for RestroPOS." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://example.com/dashboard/inventory" />
-    <meta name="twitter:card" content="summary_large_image" />
-  </Head>
-    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+    <>
+      <Head>
+        <title>Inventory - Admin Dashboard | RestroPOS</title>
+        <meta name="description" content="Manage inventory items in the RestroPOS admin dashboard." />
+        <meta property="og:title" content="Inventory - RestroPOS" />
+        <meta property="og:description" content="Admin inventory page for RestroPOS." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://example.com/dashboard/inventory" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Head>
+      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {/* KPI */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
         {[
@@ -262,5 +263,6 @@ export default function InventoryPage() {
         </div>
       )}
     </div>
+    </>
   );
 }

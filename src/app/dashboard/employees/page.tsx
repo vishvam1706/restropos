@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Search, Plus, Edit2, Trash2, X, UserCheck, Phone } from "lucide-react";
 import { useStore } from "@/lib/store";
 import type { Employee } from "@/lib/store";
+import { formatCurrency } from "@/lib/utils";
 import Head from "next/head";
 
 const roleColors: Record<string, string> = {
@@ -75,16 +76,18 @@ export default function EmployeesPage() {
   };
 
   return (
-    <Head>
-  <title>Employees - Admin Dashboard | RestroPOS</title>
-  <meta name="description" content="Manage employees in the RestroPOS admin dashboard." />
-  <meta property="og:title" content="Employees - RestroPOS" />
-  <meta property="og:description" content="Admin employees page for RestroPOS." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://example.com/dashboard/employees" />
-  <meta name="twitter:card" content="summary_large_image" />
-</Head>
-      {/* Stats */}
+    <>
+      <Head>
+        <title>Employees - Admin Dashboard | RestroPOS</title>
+        <meta name="description" content="Manage employees in the RestroPOS admin dashboard." />
+        <meta property="og:title" content="Employees - RestroPOS" />
+        <meta property="og:description" content="Admin employees page for RestroPOS." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://example.com/dashboard/employees" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Head>
+      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        {/* Stats */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
         {[
           { label: "Total Staff", value: employees.length, color: "#3B82F6", icon: "👥" },
@@ -246,5 +249,6 @@ export default function EmployeesPage() {
         </div>
       )}
     </div>
+    </>
   );
 }

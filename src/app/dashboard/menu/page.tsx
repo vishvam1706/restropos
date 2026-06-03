@@ -1,19 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
 import { Plus, Search, Edit2, Trash2, X, ToggleLeft, ToggleRight } from "lucide-react";
+import { useStore } from "@/lib/store";
 import Head from "next/head";
 import type { MenuItem, MenuCategory } from "@/lib/store";
 
-  <>
-    <Head>
-      <title>Menu - Admin Dashboard | RestroPOS</title>
-      <meta name="description" content="Manage menu items in the RestroPOS admin dashboard." />
-      <meta property="og:title" content="Menu - RestroPOS" />
-      <meta property="og:description" content="Admin menu page for RestroPOS." />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://example.com/dashboard/menu" />
-      <meta name="twitter:card" content="summary_large_image" />
-    </Head>
+export default function MenuPage() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -95,10 +87,18 @@ import type { MenuItem, MenuCategory } from "@/lib/store";
   };
 
   const icons = ["🍽️", "🍗", "🧀", "🍚", "🍛", "🥬", "🫕", "🍜", "🍢", "☕", "🥭", "🎁", "🍮", "🥢", "🫓", "🌾", "🍕", "🥗", "🍖", "🧆"];
-
-    </Head>
-  </>
-    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+  return (
+    <>
+      <Head>
+        <title>Menu - Admin Dashboard | RestroPOS</title>
+        <meta name="description" content="Manage menu items in the RestroPOS admin dashboard." />
+        <meta property="og:title" content="Menu - RestroPOS" />
+        <meta property="og:description" content="Admin menu page for RestroPOS." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://example.com/dashboard/menu" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Head>
+      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {/* Stats */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
         {[
@@ -265,5 +265,6 @@ import type { MenuItem, MenuCategory } from "@/lib/store";
         </div>
       )}
     </div>
+    </>
   );
 }
