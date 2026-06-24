@@ -1301,24 +1301,24 @@ export const useStore = create<Store>()(
         }
       },
         // ── Admin Actions ──────────────────────────────────────────────────────
-        updateTenantInfo: async (tenantId, data) => {
+        updateTenantInfo: async (tenantId: string, data: Record<string, unknown>) => {
           // Optimistic UI update – we could refresh tenants list elsewhere
           if (supabase) {
             await supabase.from('restaurants').update(data).eq('id', tenantId);
           }
         },
-        setTrialLength: async (days) => {
+        setTrialLength: async (days: number) => {
           if (supabase) {
             await supabase.from('platform_settings').upsert({ key: 'default_trial_days', value: days });
           }
         },
-        updateBillingPlan: async (tenantId, plan) => {
+        updateBillingPlan: async (tenantId: string, plan: string) => {
           const status = plan === 'trial' ? 'trial' : 'active';
           if (supabase) {
             await supabase.from('restaurants').update({ subscription_plan: plan, subscription_status: status }).eq('id', tenantId);
           }
         },
-        changePassword: async (userId, currentPwd, newPwd) => {
+        changePassword: async (userId: string, currentPwd: string, newPwd: string) => {
           if (supabase) {
             // Supabase does not expose password verification via client SDK;
             // In production use a server‑side RPC. Here we simply call updateUser.
@@ -1326,7 +1326,7 @@ export const useStore = create<Store>()(
             if (error) throw error;
           }
         },
-        enable2FA: async (userId, enabled) => {
+        enable2FA: async (userId: string, enabled: boolean) => {
           if (supabase) {
             await supabase.from('user_security').upsert({ user_id: userId, two_fa_enabled: enabled });
           }

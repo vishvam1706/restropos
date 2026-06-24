@@ -6,9 +6,11 @@ import { NextResponse } from 'next/server';
 /**
  * POST /api/auth/2fa
  * Body: { userId: string, method: 'totp' | 'email', secret?: string }
- * For simplicity we store a flag in a `user_security` table.
  */
 export async function POST(request: Request) {
+  if (!supabase) {
+    return NextResponse.json({ error: 'Database not configured' }, { status: 503 });
+  }
   try {
     const { userId, method, secret } = await request.json();
     // In a real implementation you would generate and verify TOTP secrets.

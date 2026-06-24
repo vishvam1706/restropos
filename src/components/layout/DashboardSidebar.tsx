@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   ChefHat, LayoutDashboard, ShoppingCart, Package, UtensilsCrossed,
   BarChart3, Users, UserCheck, Settings, LogOut, ChevronLeft,
-  ChevronRight, Store, Menu, Lock, Shield
+  ChevronRight, Store, Menu, Lock, Shield, QrCode
 } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
@@ -14,6 +14,7 @@ const allNavItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard", roles: ["Manager", "Owner", "Waiter", "Chef", "Cashier", "Captain"] },
   { href: "/dashboard/pos", icon: ShoppingCart, label: "POS & Billing", roles: ["Manager", "Owner", "Waiter", "Cashier", "Captain"] },
   { href: "/dashboard/orders", icon: UtensilsCrossed, label: "Orders", roles: ["Manager", "Owner", "Waiter", "Chef", "Cashier", "Captain"] },
+  { href: "/dashboard/tables", icon: QrCode, label: "Tables & QR", roles: ["Manager", "Owner"] },
   { href: "/dashboard/menu", icon: Menu, label: "Menu", roles: ["Manager", "Owner", "Chef"] },
   { href: "/dashboard/inventory", icon: Package, label: "Inventory", roles: ["Manager", "Owner"] },
   { href: "/dashboard/reports", icon: BarChart3, label: "Reports", roles: ["Manager", "Owner"] },

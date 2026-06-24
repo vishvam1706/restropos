@@ -10,6 +10,9 @@ import { requireSuperAdmin } from '@/lib/apiHelpers';
  * Super‑admin protected endpoint.
  */
 export async function POST(request: Request) {
+  if (!supabase) {
+    return NextResponse.json({ error: 'Database not configured' }, { status: 503 });
+  }
   try {
     await requireSuperAdmin(request);
     const { userId, newPassword } = await request.json();

@@ -1,5 +1,4 @@
 // src/app/api/platform/defaultTrialLength/route.ts
-// Next.js route to update the platform's default trial length (in days)
 import { supabase } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 
@@ -8,6 +7,7 @@ import { NextResponse } from 'next/server';
  * Body: { days: number }
  */
 export async function POST(request: Request) {
+  if (!supabase) return NextResponse.json({ error: 'Database not configured' }, { status: 503 });
   try {
     const { days } = await request.json();
     if (typeof days !== 'number' || days <= 0) {

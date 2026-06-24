@@ -9,6 +9,9 @@ export const SUPER_ADMINS = ["vishvamctrivedi@gmail.com", "admin@restropos.com"]
  * Returns the user object if authorized, otherwise throws an error.
  */
 export async function requireSuperAdmin(request: Request) {
+  if (!supabase) {
+    throw new Error("Database not configured");
+  }
   const authHeader = request.headers.get("authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     throw new Error("Missing or invalid Authorization header");

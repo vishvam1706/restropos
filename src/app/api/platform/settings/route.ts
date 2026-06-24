@@ -9,6 +9,9 @@ import { requireSuperAdmin } from "@/lib/apiHelpers";
  * Returns global platform settings (e.g., defaultTrialLength, SMTP config).
  */
 export async function GET(request: Request) {
+  if (!supabase) {
+    return NextResponse.json({ error: 'Database not configured' }, { status: 503 });
+  }
   try {
     await requireSuperAdmin(request);
     const { data, error } = await supabase.from("platform_settings").select("*").single();
@@ -25,6 +28,9 @@ export async function GET(request: Request) {
  * Body may contain any of the configurable fields.
  */
 export async function PATCH(request: Request) {
+  if (!supabase) {
+    return NextResponse.json({ error: 'Database not configured' }, { status: 503 });
+  }
   try {
     await requireSuperAdmin(request);
     const payload = await request.json();

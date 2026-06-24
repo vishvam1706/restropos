@@ -6,12 +6,12 @@ import { Shield } from "lucide-react";
 
 // Simple global settings UI for platform admins.
 export default function GlobalSettings() {
-  const { settings, updatePlatformSettings } = useStore(); // assume store exposes these
-  const [trialLength, setTrialLength] = useState<number>(settings?.defaultTrialLength ?? 14);
-  const [smtpHost, setSmtpHost] = useState<string>(settings?.smtpHost ?? "");
-  const [smtpPort, setSmtpPort] = useState<number>(settings?.smtpPort ?? 587);
-  const [smtpUser, setSmtpUser] = useState<string>(settings?.smtpUser ?? "");
-  const [smtpPass, setSmtpPass] = useState<string>(settings?.smtpPass ?? "");
+  const { updatePlatformSettings } = useStore();
+  const [trialLength, setTrialLength] = useState<number>(14);
+  const [smtpHost, setSmtpHost] = useState<string>("");
+  const [smtpPort, setSmtpPort] = useState<number>(587);
+  const [smtpUser, setSmtpUser] = useState<string>("");
+  const [smtpPass, setSmtpPass] = useState<string>("");
   const [saving, setSaving] = useState(false);
 
   const handleSave = async () => {
